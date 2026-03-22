@@ -1,0 +1,28 @@
+<!-- DEBUG: BASE.HTML LOADED --><!-- MAIN AREA -->
+<div class="main-area">
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="top-left">
+            <h1>TANGER Live Monitor</h1>
+            <p>Real‑time health tracking from your wearable.</p>
+        </div>
+
+        <div class="top-right">
+            <button id="themeToggle" class="theme-toggle">Dark / Light</button>
+        </div>
+    </header>
+
+    {% block content %}
+    <!-- DEFAULT DASHBOARD CONTENT GOES HERE -->
+    <!-- This will be replaced by heart.html, pulse.html, etc. -->
+    {% endblock %}
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <span>TANGER • Live Health Monitor</span>
+    </footer>
+
+</div><script src="{{ url_for('static', filename='global.js') }}"></script>
+<script src="{{ url_for('static', filename='global.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>

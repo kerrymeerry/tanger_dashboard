@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TANGER Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body class="theme-dark">
+
+<!-- Loader -->
+<div id="loader">
+    <div class="pulse-dot"></div>
+    <span>Loading TANGER...</span>
+</div>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar collapsed" id="sidebar">
+
+        <div class="logo">
+            <span class="logo-mark">T</span>
+            <span class="logo-text">TANGER</span>
+        </div>
+
+        <nav class="side-nav">
+
+            <button class="nav-item" onclick="window.location='/'">
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" onclick="window.location='/heart'">
+                <span>Heart Rate</span>
+            </button>
+
+            <button class="nav-item" onclick="window.location='/pulse'">
+                <span>Pulse</span>
+            </button>
+
+            <button class="nav-item" onclick="window.location='/sweat'">
+                <span>Sweat</span>
+            </button>
+
+            <button class="nav-item" onclick="window.location='/temp'">
+                <span>Temperature</span>
+            </button>
+
+            <button class="nav-item" onclick="window.location='/battery'">
+                <span>Battery</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-toggle" id="sidebarToggle">
+            <span>&#9776;</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOP BAR -->
+        <header class="top-bar">
+            <div class="top-left">
+                <h1>TANGER Live Monitor</h1>
+                <p>Real‑time health tracking from your wearable.</p>
+            </div>
+
+            <div class="top-right">
+                <button id="themeToggle" class="theme-toggle">Dark / Light</button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD ROW 1 -->
+        <section class="cards-row">
+
+            <div class="metric-card glow">
+                <div class="metric-header">
+                    <span class="metric-label">Heart Rate</span>
+                    <span class="metric-unit">bpm</span>
+                </div>
+                <div class="metric-value" id="heartValue">--</div>
+                <canvas id="heartChart"></canvas>
+            </div>
+
+            <div class="metric-card glow">
+                <div class="metric-header">
+                    <span class="metric-label">Pulse</span>
+                    <span class="metric-unit">bpm</span>
+                </div>
+                <div class="metric-value" id="pulseValue">--</div>
+                <canvas id="pulseChart"></canvas>
+            </div>
+
+            <div class="metric-card glow">
+                <div class="metric-header">
+                    <span class="metric-label">Temperature</span>
+                    <span class="metric-unit">°C</span>
+                </div>
+                <div class="metric-value" id="tempValue">--</div>
+                <canvas id="tempChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD ROW 2 -->
+        <section class="cards-row">
+
+            <div class="metric-card glow">
+                <div class="metric-header">
+                    <span class="metric-label">Sweat</span>
+                </div>
+                <div class="metric-value" id="sweatValue">--</div>
+                <canvas id="sweatGauge"></canvas>
+            </div>
+
+            <div class="metric-card glow">
+                <div class="metric-header">
+                    <span class="metric-label">Battery</span>
+                    <span class="metric-unit">%</span>
+                </div>
+                <div class="metric-value" id="batteryValue">--</div>
+                <canvas id="batteryGauge"></canvas>
+            </div>
+
+        </section>
+
+        <!-- API KEY SECTION -->
+        <section class="cards-row">
+            <div class="metric-card glow" style="grid-column: 1 / -1; padding-bottom: 2rem;">
+
+                <h2 class="metric-title">Grok API Key</h2>
+
+                <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+
+                    <input id="apiKeyInput" class="settings-input" type="password"
+                           placeholder="Enter your Grok API key">
+
+                    <button class="settings-btn" onclick="saveApiKey()">Save API Key</button>
+                    <button class="settings-btn danger" onclick="deleteApiKey()">Delete API Key</button>
+
+                    <p class="settings-note">
+                        Don’t have a key?
+                        <a href="https://grok.x.ai/settings/api-keys" target="_blank">
+                            Get your Grok API key here
+                        </a>
+                    </p>
+
+                    <p id="settingsMessage" class="settings-message"></p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>TANGER • Live Health Monitor</span>
+        </footer>
+
+    </div>
+</div>
+
+<!-- MINI-MAP -->
+<div id="miniMapWrapper" class="mini-map-wrapper collapsed">
+  <div id="miniMap" class="mini-map"></div>
+</div>
+
+<button id="miniMapToggle" class="mini-map-toggle">📍 Map</button>
+
+<script src="{{ url_for('static', filename='global.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+</body>
+</html>

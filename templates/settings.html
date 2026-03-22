@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="metric-page">
+
+    <div class="metric-card-large">
+        <h2 class="metric-title">Settings</h2>
+
+        <p class="metric-updated">
+            Manage your TANGER dashboard preferences and API access.
+        </p>
+
+        <div class="settings-section">
+
+            <label class="settings-label">Grok API Key</label>
+
+            <input id="apiKeyInput" class="settings-input" type="password"
+                   placeholder="Enter your Grok API key">
+
+            <button class="settings-btn" onclick="saveApiKey()">Save API Key</button>
+            <button class="settings-btn danger" onclick="deleteApiKey()">Delete API Key</button>
+
+            <p class="settings-note">
+                Don’t have a key?
+                <a href="https://console.x.ai/" target="_blank">
+                    Get your Grok API key here
+                </a>
+            </p>
+
+            <p id="settingsMessage" class="settings-message"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function saveApiKey() {
+    const key = document.getElementById("apiKeyInput").value;
+
+    if (!key) {
+        showMessage("Please enter a valid API key.", true);
+        return;
+    }
+
+    // Save locally (safe)
+    localStorage.setItem("grok_api_key", key);
+
+    showMessage("API key saved successfully!");
+}
+
+function deleteApiKey() {
+    localStorage.removeItem("grok_api_key");
+    document.getElementById("apiKeyInput").value = "";
+    showMessage("API key removed.");
+}
+
+function showMessage(msg, error=false) {
+    const el = document.getElementById("settingsMessage");
+    el.textContent = msg;
+    el.style.color = error ? "#f87171" : "#38bdf8";
+}
+
+// Load existing key (masked)
+window.addEventListener("DOMContentLoaded", () => {
+    const saved = localStorage.getItem("grok_api_key");
+    if (saved) {
+        document.getElementById("apiKeyInput").value = saved;
+    }
+});
+</script>
+
+{% endblock %}
